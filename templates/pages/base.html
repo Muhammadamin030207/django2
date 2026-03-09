@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="{% static 'insta.png' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    {% block extra_head %}{% endblock extra_head %}
+    <style>
+    /* Navbar gradient animatsiyasi */
+  .navbar-nav .nav-item {
+    margin-right: 50px; /* har bir link orasini ochadi */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar-nav .nav-item:last-child {
+    margin-right: 0; 
+}
+    .navbar {
+        background: linear-gradient(90deg, #240fc4, #ee0979, #00f260, #1805e6);
+        background-size: 300% 300%;
+        animation: navbarGradient 15s ease infinite;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    @keyframes navbarGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .navbar {
+    margin-bottom: 40px;
+}
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img style="width: 40px;" src="{% static 'logo.png' %}" alt=""></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link  btn btn-primary" href="{% url 'index' %}">Index</a></li>
+                    <li class="nav-item"><a class="nav-link  btn btn-primary" href="{% url 'about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link  btn btn-primary" href="{% url 'contact' %}">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link  btn btn-primary" href="{% url 'Login' %}">Login</a></li>
+                </ul>
+        <form method="GET" action="" class="d-flex">
+    <input type="text" name="q" placeholder="Search" class="form-control me-2"
+           style="height: 40px;" value="{{ q }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<hr>
+
+{% if q %}
+    {% if results %}
+        <ul>
+            {% for item in results %}
+                <li>{{ item.name }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-danger fw-bold">❌ Ma'lumot topilmadi</p>
+    {% endif %}
+{% endif %}
+
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock content %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock extra_js %}
+</body>
+</html>

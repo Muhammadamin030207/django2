@@ -1,0 +1,46 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Login{% endblock title %}
+{% block content %}
+<style>
+    body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(45deg, #06b8cff4, #0339cb, #000000, #390cec);
+    background-size: 400% 400%;
+    animation: bodyGradient 20s ease infinite;
+}
+    .back-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #ff6a00, #ee0979);
+    color: white;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: 0.4s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Hover animation */
+.back-btn:hover {
+    transform: scale(1.08) rotate(-1deg);
+    background: linear-gradient(90deg, #00f260, #0575e6);
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+}
+</style>
+<div class="container">
+
+<a href="https://visualstudiocodesignlogin.netlify.app/" class="back-btn">
+                    ⬅ Login
+                </a> <br><br>
+                <a href="{% url 'index' %}" class="back-btn">
+                    ⬅ Back to Home
+                </a>
+
+{% endblock content %}

@@ -1,0 +1,113 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Index{% endblock title %}
+
+{% block extra_head %}
+<style>
+/* Body gradient */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(45deg, #06b8cff4, #0339cb, #000000, #390cec);
+    background-size: 400% 400%;
+    animation: bodyGradient 20s ease infinite;
+}
+
+header {
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff6a00, #ee0979, #000000, #0575e6);
+    background-size: 300% 300%;
+    animation: headerGradient 10s ease infinite;
+}
+
+@keyframes bodyGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+@keyframes headerGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.card {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(193, 23, 23, 0.2);
+    transition: transform 0.3s;
+    background-color: rgba(255,255,255,0.8);
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.mt-4{
+   
+    color: rgb(11, 23, 23);
+}
+</style>
+    <style>
+    /* Navbar gradient animatsiyasi */
+    nav a {
+    word-spacing: 10px;
+}
+    .navbar {
+        background: linear-gradient(90deg, #03c4fa, #0955ee, #00f260, #0575e6);
+        background-size: 300% 300%;
+        animation: navbarGradient 15s ease infinite;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    @keyframes navbarGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .page-title {
+    margin-top: 5px;
+}
+    </style>
+{% endblock extra_head %}
+
+{% block content %}
+<br>
+<div class="container d-flex justify-content-center  text-danger page-title"><h1>
+    Yangiliklar Vaqti
+</h1></div><br>
+
+
+<div class="container mt-4">
+
+    <!-- Qidiruv natijasi bo'sh bo'lsa -->
+    {% if query %}
+        {% if blogs %}
+        {% else %}
+            <h1 class="text-danger fw-bold d-flex justify-content-center">❌ Ma'lumot topilmadi</h1>
+        {% endif %}
+    {% endif %}
+
+    <div class="row g-3">
+        {% for b in blogs %}
+            <div class="col-md-6">
+                <div class="card">
+                    <small class="text-muted">{{b.created_at}}</small>
+                    <h2>{{ b.title }}</h2>
+                    <p class="lead">{{ b.content|truncatewords:20 }}</p>
+                    <a href="{% url 'datail' b.slug %}" class="btn btn-primary">Batafsil</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}
